@@ -171,7 +171,7 @@ func cargar_mundo() -> void:
 		_actualizar_estado("Formato de mundo no válido.")
 		return
 	for hijo in $Objetos.get_children():
-		hijo.queue_free()
+		hijo.free()
 	_seleccionar_nodo(null)
 	contador_objetos = 0
 	for entrada in datos:
