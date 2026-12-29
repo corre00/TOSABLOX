@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/jugador.gd" id="1_jugador"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_suelo"]
+size = Vector2(40, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_suelo"]
+size = Vector3(40, 0.2, 40)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jugador"]
+radius = 0.45
+height = 1.8
+
+[node name="MundoPrueba" type="Node3D"]
+
+[node name="LuzDireccional" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -25, 0)
+shadow_enabled = true
+
+[node name="Suelo" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.1, 0)
+
+[node name="Malla" type="MeshInstance3D" parent="Suelo"]
+mesh = SubResource("PlaneMesh_suelo")
+
+[node name="Colision" type="CollisionShape3D" parent="Suelo"]
+shape = SubResource("BoxShape3D_suelo")
+
+[node name="Jugador" type="CharacterBody3D" parent="."]
+position = Vector3(0, 1, 4)
+script = ExtResource("1_jugador")
+
+[node name="Malla" type="MeshInstance3D" parent="Jugador"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("CapsuleMesh_jugador")
+
+[node name="Colision" type="CollisionShape3D" parent="Jugador"]
+shape = SubResource("CapsuleShape3D_jugador")
+
+[node name="PivoteCamara" type="Node3D" parent="Jugador"]
+position = Vector3(0, 0.65, 0)
+
+[node name="Camara" type="Camera3D" parent="Jugador/PivoteCamara"]
+position = Vector3(0, 0.15, 3.8)
+current = true
