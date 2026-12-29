@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://editor_mundos.gd" id="1_editor"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_suelo"]
+size = Vector2(40, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_suelo"]
+size = Vector3(40, 0.2, 40)
+
+[node name="EditorTOSABOX" type="Node3D"]
+script = ExtResource("1_editor")
+
+[node name="Camara" type="Camera3D" parent="."]
+position = Vector3(10, 9, 12)
+rotation_degrees = Vector3(-28, 40, 0)
+current = true
+
+[node name="Luz" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -30, 0)
+shadow_enabled = true
+
+[node name="Suelo" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.1, 0)
+
+[node name="Malla" type="MeshInstance3D" parent="Suelo"]
+mesh = SubResource("PlaneMesh_suelo")
+
+[node name="Colision" type="CollisionShape3D" parent="Suelo"]
+shape = SubResource("BoxShape3D_suelo")
+
+[node name="Objetos" type="Node3D" parent="."]
+
+[node name="Interfaz" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="PanelContainer" parent="Interfaz"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 560.0
+offset_bottom = 76.0
+
+[node name="Estado" type="Label" parent="Interfaz/Panel"]
+layout_mode = 2
+text = "TOSABOX Studio | Clic derecho: añadir cubo"
