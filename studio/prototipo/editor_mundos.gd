@@ -1,7 +1,8 @@
 extends Node3D
 ## Editor experimental de mundos TOSABOX.
 ## Atajos: clic izquierdo selecciona, clic derecho coloca cubo,
-## Supr elimina, Q/E rota, Ctrl+S guarda y Ctrl+O carga.
+## flechas desplazan, RePág/AvPág suben o bajan, Q/E rota,
+## + / - escala, Supr elimina, Ctrl+S guarda y Ctrl+O carga.
 
 const ARCHIVO_MUNDO := "user://tosabox_mundo.json"
 const DISTANCIA_RAYO := 500.0
@@ -30,6 +31,22 @@ func _unhandled_input(event: InputEvent) -> void:
 			_rotar_seleccion(-PI / 12.0)
 		elif event.keycode == KEY_E:
 			_rotar_seleccion(PI / 12.0)
+		elif event.keycode == KEY_LEFT:
+			_mover_seleccion(Vector3(-0.5, 0.0, 0.0))
+		elif event.keycode == KEY_RIGHT:
+			_mover_seleccion(Vector3(0.5, 0.0, 0.0))
+		elif event.keycode == KEY_UP:
+			_mover_seleccion(Vector3(0.0, 0.0, -0.5))
+		elif event.keycode == KEY_DOWN:
+			_mover_seleccion(Vector3(0.0, 0.0, 0.5))
+		elif event.keycode == KEY_PAGEUP:
+			_mover_seleccion(Vector3.UP * 0.5)
+		elif event.keycode == KEY_PAGEDOWN:
+			_mover_seleccion(Vector3.DOWN * 0.5)
+		elif event.keycode == KEY_KP_ADD or event.keycode == KEY_EQUAL:
+			_escalar_seleccion(1.1)
+		elif event.keycode == KEY_KP_SUBTRACT or event.keycode == KEY_MINUS:
+			_escalar_seleccion(0.9)
 		elif event.keycode == KEY_S and event.ctrl_pressed:
 			guardar_mundo()
 		elif event.keycode == KEY_O and event.ctrl_pressed:
@@ -96,6 +113,17 @@ func _seleccionar_nodo(nodo: MeshInstance3D) -> void:
 		_actualizar_estado("Seleccionado: %s | Q/E rota | Supr elimina | Ctrl+S guarda" % objeto_seleccionado.name)
 	else:
 		_actualizar_estado("Sin selección | Clic derecho: añadir cubo | Ctrl+S: guardar")
+
+func _mover_seleccion(desplazamiento: Vector3) -> void:
+	if is_instance_valid(objeto_seleccionado):
+		objeto_seleccionado.position += desplazamiento
+
+func _escalar_seleccion(factor: float) -> void:
+	if not is_instance_valid(objeto_seleccionado):
+		return
+	var nueva_escala := objeto_seleccionado.scale * factor
+	nueva_escala = nueva_escala.clamp(Vector3.ONE * 0.1, Vector3.ONE * 10.0)
+	objeto_seleccionado.scale = nueva_escala
 
 func _eliminar_seleccion() -> void:
 	if is_instance_valid(objeto_seleccionado):
