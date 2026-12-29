@@ -15,8 +15,8 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		rotate_y(-event.relative.x * sensibilidad_ratón)
-		pivote_cámara.rotate_x(-event.relative.y * sensibilidad_ratón)
+		rotate_y(-event.relative.x * sensibilidad_raton)
+		pivote_cámara.rotate_x(-event.relative.y * sensibilidad_raton)
 		pivote_cámara.rotation.x = clampf(pivote_cámara.rotation.x, deg_to_rad(-80.0), deg_to_rad(80.0))
 	elif event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
