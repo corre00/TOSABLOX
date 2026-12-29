@@ -46,7 +46,16 @@ func _colocar_cubo(posicion: Vector2) -> void:
 	var impacto := _obtener_impacto(posicion)
 	var punto: Vector3
 	if impacto.is_empty():
-		punto = camara.project_position(posicion, 12.0)
+		var origen := camara.project_ray_origin(posicion)
+		var direccion := camara.project_ray_normal(posicion)
+		if absf(direccion.y) < 0.0001:
+			_actualizar_estado("No se puede colocar aquí: el rayo es paralelo al suelo.")
+			return
+		var distancia := -origen.y / direccion.y
+		if distancia < 0.0:
+			_actualizar_estado("No se puede colocar detrás de la cámara.")
+			return
+		punto = origen + direccion * distancia + Vector3.UP * 0.5
 	else:
 		punto = impacto.position + Vector3.UP * 0.5
 
