@@ -19,6 +19,7 @@ Construir una plataforma propia que integre un motor 3D, **TOSABOX Studio**, exp
 - [Arquitectura técnica inicial](docs/ARQUITECTURA.md)
 - [Hoja de ruta por fases](docs/HOJA_DE_RUTA.md)
 - [Prototipo 3D de Godot](engine/prototipo/README.md)
+- [TOSABOX Studio — editor experimental](studio/prototipo/README.md)
 
 ## Principios de desarrollo
 
