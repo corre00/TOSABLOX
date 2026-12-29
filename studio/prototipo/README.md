@@ -10,9 +10,12 @@ Editor 3D mínimo desarrollado como prototipo independiente con Godot 4.x.
 
 ## Controles
 
-- **Clic derecho:** colocar un cubo en la escena.
+- **Clic derecho:** colocar un cubo sobre el suelo o una superficie alcanzada por el rayo.
 - **Clic izquierdo:** seleccionar un cubo.
+- **Flechas:** desplazar el objeto seleccionado en el plano horizontal.
+- **RePág / AvPág:** subir o bajar el objeto seleccionado.
 - **Q / E:** girar el objeto seleccionado.
+- **+ / -:** aumentar o reducir su escala.
 - **Supr / Retroceso:** eliminar el objeto seleccionado.
 - **Ctrl + S:** guardar el mundo en `user://tosabox_mundo.json`.
 - **Ctrl + O:** cargar el mundo guardado.
@@ -20,9 +23,9 @@ Editor 3D mínimo desarrollado como prototipo independiente con Godot 4.x.
 ## Límites actuales
 
 - Solo permite crear cubos básicos.
-- No tiene todavía herramientas de mover, escalar, terreno, materiales ni biblioteca de recursos.
+- No incluye todavía terreno, materiales, biblioteca de recursos ni herramientas de cámara.
 - La cámara está fija.
-- El guardado almacena transformaciones y nombres de los objetos; no guarda todavía materiales, jerarquías ni recursos externos.
+- El guardado almacena nombres y transformaciones de los objetos; no guarda materiales, jerarquías ni recursos externos.
 - El formato JSON lleva versión inicial y aún no ofrece migraciones.
 
 ## Estado de validación
