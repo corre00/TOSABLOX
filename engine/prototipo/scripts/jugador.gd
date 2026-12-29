@@ -4,7 +4,7 @@ extends CharacterBody3D
 
 @export var velocidad_movimiento: float = 6.0
 @export var fuerza_salto: float = 4.5
-@export var sensibilidad_ratón: float = 0.0025
+@export var sensibilidad_raton: float = 0.0025
 
 @onready var pivote_cámara: Node3D = $PivoteCamara
 
@@ -27,10 +27,12 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y -= gravedad * delta
 
-	if Input.is_action_just_pressed("saltar") and is_on_floor():
+	if Input.is_key_pressed(KEY_SPACE) and is_on_floor():
 		velocity.y = fuerza_salto
 
-	var entrada := Input.get_vector("mover_izquierda", "mover_derecha", "mover_adelante", "mover_atras")
+	var horizontal := float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))
+	var vertical := float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)) - float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP))
+	var entrada := Vector2(horizontal, vertical).limit_length(1.0)
 	var direccion := (global_transform.basis * Vector3(entrada.x, 0.0, entrada.y)).normalized()
 
 	if direccion.length_squared() > 0.0:
